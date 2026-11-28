@@ -33,7 +33,7 @@ const CONFIG = {
 
   // Dirección pública del sitio, con "/" al final. Se usa en los mensajes que
   // se comparten (por ejemplo "Copiar para WhatsApp" en Solicitudes).
-  BASE_URL: "https://lc-mira.github.io/a.cadena/",
+  BASE_URL: "https://alejandrocadenabienesraices.com/",
 
   // Marca
   MARCA_NOMBRE: "Alejandro Cadena Finanzas & Bienes Raíces",

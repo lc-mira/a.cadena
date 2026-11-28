@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lc-mira.github.io/a.cadena/sitemap.xml
+Sitemap: https://alejandrocadenabienesraices.com/sitemap.xml

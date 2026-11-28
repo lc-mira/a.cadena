@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://lc-mira.github.io/a.cadena/inicio/</loc>
+    <loc>https://alejandrocadenabienesraices.com/inicio/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://lc-mira.github.io/a.cadena/</loc>
+    <loc>https://alejandrocadenabienesraices.com/</loc>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://lc-mira.github.io/a.cadena/credito/</loc>
+    <loc>https://alejandrocadenabienesraices.com/credito/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://lc-mira.github.io/a.cadena/solicitudes/</loc>
+    <loc>https://alejandrocadenabienesraices.com/solicitudes/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://lc-mira.github.io/a.cadena/consulta/</loc>
+    <loc>https://alejandrocadenabienesraices.com/consulta/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
