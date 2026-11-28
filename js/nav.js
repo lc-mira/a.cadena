@@ -112,7 +112,7 @@ function renderSiteFooter() {
   foot.className = "sitefoot";
   foot.innerHTML = `
     <div class="sitefoot-inner">
-      ${marcaHtml(true)}
+      ${CONFIG.LOGO_FOOTER_URL ? `<a class="foot-logo" href="${SITE_LINKS[0].href}" aria-label="${esc(CONFIG.MARCA_NOMBRE || "Inicio")}"><img src="${esc(rutaSitio(CONFIG.LOGO_FOOTER_URL))}" alt="${esc(CONFIG.MARCA_NOMBRE || "")}"></a>` : marcaHtml(true)}
       <nav class="sitefoot-links" aria-label="Pie">
         ${SITE_LINKS.slice(1).map((l) => `<a href="${l.href}">${l.label}</a>`).join("")}
         ${wa ? `<a href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>` : ""}

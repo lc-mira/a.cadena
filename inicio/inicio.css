@@ -134,3 +134,20 @@
   .pasos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 899px) { .hero-foto { max-width: 300px; } }
+
+/* ---- Portada con banner de la marca ---- */
+.hero.con-banner::after { display: none; }
+.hero-banner { position: relative; margin: -44px -20px 26px; aspect-ratio: 4 / 3.2; background: var(--night) url("../img/banner-hero.jpg") 80% 20% / cover no-repeat; }
+.hero-banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(8, 13, 11, 0) 50%, var(--night) 100%); }
+@media (min-width: 900px) {
+  .hero.con-banner { padding: 0 32px; min-height: 680px; display: flex; align-items: center; }
+  .hero.con-banner .hero-inner { width: 100%; padding: 72px 0; }
+  .hero.con-banner .hero-texto { max-width: 600px; }
+  .hero-banner { position: absolute; top: 0; right: 0; bottom: 0; width: 66%; margin: 0; aspect-ratio: auto; background-position: 78% center; }
+  .hero-banner::after { background: linear-gradient(to right, var(--night) 0%, rgba(8, 13, 11, 0.55) 30%, rgba(8, 13, 11, 0) 62%), linear-gradient(to top, rgba(8, 13, 11, 0.55) 0%, rgba(8, 13, 11, 0) 22%); }
+}
+
+/* variante B: botones principales en dorado con texto oscuro */
+.buscador-ir, .btn-primario, .sitebar-cta, .lead-submit, .nodisp-btn.primario { background: var(--brass); border-color: var(--brass); color: #16110a; }
+.buscador-ir:hover, .btn-primario:hover, .sitebar-cta:hover, .lead-submit:hover, .nodisp-btn.primario:hover { background: var(--brass-light); color: #16110a; }
+.buscador-modo input:checked + span { background: var(--brass); color: #16110a; }

@@ -64,3 +64,8 @@
   margin: 0 0 10px;
 }
 .lead-thanks p { color: var(--muted); }
+
+/* variante B: botones principales en dorado con texto oscuro */
+.buscador-ir, .btn-primario, .sitebar-cta, .lead-submit, .nodisp-btn.primario { background: var(--brass); border-color: var(--brass); color: #16110a; }
+.buscador-ir:hover, .btn-primario:hover, .sitebar-cta:hover, .lead-submit:hover, .nodisp-btn.primario:hover { background: var(--brass-light); color: #16110a; }
+.buscador-modo input:checked + span { background: var(--brass); color: #16110a; }

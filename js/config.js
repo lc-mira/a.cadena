@@ -38,7 +38,8 @@ const CONFIG = {
   // Marca
   MARCA_NOMBRE: "Alejandro Cadena Finanzas & Bienes Raíces",
   MARCA_FRASE: "Tu inversión, nuestra prioridad",
-  LOGO_URL: "",          // ej. "img/logo.png" (ruta relativa a la raíz del sitio)
+  LOGO_URL: "img/logo-icono.png",          // icono de la marca (encabezado)
+  LOGO_FOOTER_URL: "img/logo-blanco.png",  // logo completo en blanco (pie de página, fondo oscuro)
   FOTO_AGENTE_URL: "",   // ej. "img/alejandro.jpg"
 
   // Datos del asesor para portada y ficha (déjalos vacíos para ocultarlos).
@@ -51,6 +52,6 @@ const CONFIG = {
   ZONAS_DESTACADAS: ["Ciudad Melendez", "Ciudad Pacifica", "El Ingenio"],
 
   // Colores (opcionales). Vacío = los colores originales del catálogo.
-  COLOR_PRIMARIO: "#0f5b4f",
-  COLOR_PRIMARIO_OSCURO: "#0b4339",
+  COLOR_PRIMARIO: "#14262e",
+  COLOR_PRIMARIO_OSCURO: "#0b1519",
 };

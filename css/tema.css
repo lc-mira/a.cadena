@@ -215,3 +215,22 @@ a { color: inherit; }
 .lead-card, .credito-form, .credito-resultado, .solicitud-card { border-radius: 18px; }
 .info-banner, .credito-cuota-box { border-radius: 12px; }
 .lead-input, .detail-lead-input { border-radius: 10px; }
+
+/* ---- Logo de la marca ---- */
+.brand-logo { height: 42px; max-width: 64px; }
+.foot-logo img { display: block; height: 92px; width: auto; max-width: 100%; }
+@media (max-width: 899px) { .foot-logo img { height: 78px; } }
+
+/* ---- Paleta marino + dorado + crema (referencia de Alejandro) ---- */
+:root {
+  --paper: #f4efe7; --card: #fffdf9; --ink: #141e24; --muted: #5a5a55; --line: #e4dccf; --line-soft: #ece5d9;
+  --forest: #14262e; --forest-dark: #0b1519; --tint: #f3e8d0;
+  --brass: #b9822f; --brass-light: #dcae58; --brass-text: #86601b; --night: #0e191d;
+}
+.sitefoot { background: #0e191d; }
+.sitefoot-nota { border-top-color: #22323a; }
+
+/* variante B: botones principales en dorado con texto oscuro */
+.buscador-ir, .btn-primario, .sitebar-cta, .lead-submit, .nodisp-btn.primario { background: var(--brass); border-color: var(--brass); color: #16110a; }
+.buscador-ir:hover, .btn-primario:hover, .sitebar-cta:hover, .lead-submit:hover, .nodisp-btn.primario:hover { background: var(--brass-light); color: #16110a; }
+.buscador-modo input:checked + span { background: var(--brass); color: #16110a; }
