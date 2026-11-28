@@ -26,7 +26,7 @@ comisiones ni notas privadas.
 | `js/config.js` | **Único archivo que se edita.** IDs, API key, WhatsApp, marca, colores. |
 | `inicio/` | Página de inicio. |
 | `index.html` + `js/app.js` | Inventario (tarjetas, filtros, ficha emergente). |
-| `ficha/` | Ficha técnica neutra para colegas: `ficha/?id=P0001`. |
+| Ficha para colegas | Vive en `ficha.miraleads.pro` (repo compartido), no en este repo. |
 | `solicitudes/` | Tablero público de requerimientos. |
 | `credito/` | Calculadora de crédito hipotecario. |
 | `consulta/` | Formulario "¿Buscas algo específico?". |
