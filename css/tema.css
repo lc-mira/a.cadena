@@ -234,3 +234,10 @@ a { color: inherit; }
 .buscador-ir, .btn-primario, .sitebar-cta, .lead-submit, .nodisp-btn.primario { background: var(--brass); border-color: var(--brass); color: #16110a; }
 .buscador-ir:hover, .btn-primario:hover, .sitebar-cta:hover, .lead-submit:hover, .nodisp-btn.primario:hover { background: var(--brass-light); color: #16110a; }
 .buscador-modo input:checked + span { background: var(--brass); color: #16110a; }
+
+/* ---- Marca de agua Mira Leads (pie) ---- */
+.sitefoot-mira { max-width: 1220px; margin: 14px auto 0; font-size: 12px; text-align: center; }
+.sitefoot-mira a { color: #8e8873; text-decoration: none; opacity: .85; }
+.sitefoot-mira a b { color: var(--brass-light); font-weight: 600; }
+.sitefoot-mira a:hover { opacity: 1; color: #e9e3d0; }
+@media (max-width: 599px) { .sitefoot-mira { text-align: left; padding-right: 72px; } .mira-lema { display: none; } }

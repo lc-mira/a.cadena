@@ -119,6 +119,7 @@ function renderSiteFooter() {
       </nav>
     </div>
     <p class="sitefoot-nota">© ${new Date().getFullYear()} ${esc(CONFIG.MARCA_NOMBRE || "")}. Inmuebles sujetos a disponibilidad.</p>
+    <p class="sitefoot-mira"><a href="https://miraleads.pro/?utm_source=catalogo&utm_medium=pie&utm_campaign=${encodeURIComponent(location.hostname)}" target="_blank" rel="noopener">Creado con <b>Mira Leads</b><span class="mira-lema"> · tecnología para agentes inmobiliarios</span></a></p>
   `;
   const flotante = document.getElementById("whatsapp-float");
   document.body.insertBefore(foot, flotante || document.body.querySelector("script"));
