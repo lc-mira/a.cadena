@@ -326,6 +326,13 @@ function parseFlexibleDate(str) {
   return isNaN(parsed) ? null : parsed;
 }
 
+/** Solo se publica lo que está exactamente en "Disponible" (o sin estado).
+ *  Ojo: "No disponible" también contiene la palabra, por eso no se usa includes(). */
+function estadoEsDisponible(estado) {
+  const e = String(estado || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  return e === "" || e === "disponible";
+}
+
 function countRecentSales(allRows, dias) {
   const cutoff = new Date();
   cutoff.setDate(cutoff.getDate() - dias);
@@ -1545,7 +1552,7 @@ async function loadAndRender() {
     const allRows = rowsToPublicListings(values);
     // Solo se listan inmuebles disponibles (Vendido/Arrendado no se muestran
     // como tarjetas, pero sí cuentan para el banner de ventas recientes)
-    allListings = allRows.filter((r) => !r.estado || r.estado.toLowerCase().includes("disponible"));
+    allListings = allRows.filter((r) => estadoEsDisponible(r.estado));
     todosLosInmuebles = allRows;
 
     document.getElementById("loading-state").hidden = true;
