@@ -333,30 +333,6 @@ function estadoEsDisponible(estado) {
   return e === "" || e === "disponible";
 }
 
-function countRecentSales(allRows, dias) {
-  const cutoff = new Date();
-  cutoff.setDate(cutoff.getDate() - dias);
-  return allRows.filter((r) => {
-    const estadoLower = r.estado.toLowerCase();
-    const esVendido = estadoLower.includes("vendido") || estadoLower.includes("arrendado");
-    if (!esVendido) return false;
-    const fecha = parseFlexibleDate(r.fechaVenta);
-    return fecha && fecha >= cutoff;
-  }).length;
-}
-
-function renderSalesBanner(allRows) {
-  const count = countRecentSales(allRows, 90);
-  const el = document.getElementById("sales-banner");
-  if (!el) return;
-  if (count > 0) {
-    el.hidden = false;
-    el.textContent = `🏠 ${count} inmueble${count === 1 ? "" : "s"} vendido${count === 1 ? "" : "s"} en los últimos 3 meses`;
-  } else {
-    el.hidden = true;
-  }
-}
-
 // ─────────────────────────────────────────────────────────────
 // Tarjetas
 // ─────────────────────────────────────────────────────────────
@@ -1550,13 +1526,11 @@ async function loadAndRender() {
     const values = await fetchSheetData();
     if (!values) return;
     const allRows = rowsToPublicListings(values);
-    // Solo se listan inmuebles disponibles (Vendido/Arrendado no se muestran
-    // como tarjetas, pero sí cuentan para el banner de ventas recientes)
+    // Solo se listan inmuebles en estado "Disponible"
     allListings = allRows.filter((r) => estadoEsDisponible(r.estado));
     todosLosInmuebles = allRows;
 
     document.getElementById("loading-state").hidden = true;
-    renderSalesBanner(allRows);
     populateFilters(allListings);
 
     if (!filtersInitialized) {
