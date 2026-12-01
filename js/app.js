@@ -1269,8 +1269,41 @@ function populateFilters(listings) {
   listings.forEach((l) => { const k = ciudadKey(l.ciudad); if (k && !ciudadesMap.has(k)) ciudadesMap.set(k, String(l.ciudad).trim()); });
   const ciudades = [...ciudadesMap.values()].sort((a, b) => a.localeCompare(b, "es"));
   fillSelect("f-ciudad", ciudades, "Todas las ciudades");
-  document.getElementById("f-ciudad").hidden = ciudades.length < 2;
+  const selCiudad = document.getElementById("f-ciudad");
+  (selCiudad.closest(".bh-campo") || selCiudad).hidden = ciudades.length < 2;
   fillSelect("f-parqueadero", [...new Set(listings.map((l) => l.parqueadero).filter(Boolean))].sort(), "Cualquier parqueadero");
+  renderCategorias(listings);
+}
+
+// ── Categorías rápidas (chips) ──────────────────────────────────
+// Salen de los tipos que de verdad hay en el inventario; tocar uno aplica el filtro Tipo.
+const CAT_SVG = {
+  apto:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="1"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2M10.5 20.5V17h3v3.5"/></svg>',
+  casa:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>',
+  local: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5 5.5 4h13L20 9.5"/><path d="M4 9.5C4 10.9 5.1 12 6.5 12S9 10.9 9 9.5C9 10.9 10.1 12 12 12s3-1.1 3-2.5c0 1.4 1.1 2.5 2.5 2.5S20 10.9 20 9.5"/><path d="M5.5 12v8h13v-8M10 20v-4.5h4V20"/></svg>',
+  lote:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg>',
+  otro:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.7l-5.2 2.8 1-5.8-4.2-4.1 5.8-.8z"/></svg>',
+};
+function iconoCategoria(tipo) {
+  const t = ciudadKey(tipo);
+  if (/apart|apto|penthouse/.test(t)) return CAT_SVG.apto;
+  if (/casa|finca|campestre|chalet/.test(t)) return CAT_SVG.casa;
+  if (/local|oficina|bodega|consultorio/.test(t)) return CAT_SVG.local;
+  if (/lote|terreno/.test(t)) return CAT_SVG.lote;
+  return CAT_SVG.otro;
+}
+function etiquetaCategoria(tipo) {
+  // Plural simple solo para palabras sueltas (Apartamento → Apartamentos, Local → Locales)
+  const t = String(tipo).trim();
+  if (/\s/.test(t)) return t;
+  return /[aeiouáéíóú]$/i.test(t) ? t + "s" : /s$/i.test(t) ? t : t + "es";
+}
+function renderCategorias(listings) {
+  const cont = document.getElementById("bh-cats");
+  if (!cont) return;
+  const tipos = [...new Set(listings.map((l) => l.tipo).filter(Boolean))].sort((a, b) => a.localeCompare(b, "es"));
+  cont.innerHTML = tipos.map((t) => `<button type="button" class="bh-cat" data-tipo="${escapeAttr(t)}" aria-pressed="false">${iconoCategoria(t)}<span>${escapeHtml(etiquetaCategoria(t))}</span></button>`).join("");
+  updatePillStates();
 }
 
 function matchesPriceRange(listing) {
@@ -1421,6 +1454,20 @@ function updatePillStates() {
     el.classList.toggle("pill-active", el.value !== "");
   });
 
+  document.querySelectorAll(".bh-cat").forEach((b) => {
+    const on = !!filterState.tipo && b.dataset.tipo === filterState.tipo;
+    b.classList.toggle("activo", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  // "Más filtros": cuántos de los filtros escondidos están aplicados
+  const nExtra = ["credito", "parqueadero"].filter((k) => filterState[k]).length
+    + (filterState.habMin != null ? 1 : 0)
+    + (filterState.precioMin != null || filterState.precioMax != null ? 1 : 0)
+    + (filterState.pisoMin != null || filterState.pisoMax != null ? 1 : 0)
+    + (filterState.sort && filterState.sort !== "random" ? 1 : 0);
+  const badge = document.getElementById("bh-mas-n");
+  if (badge) { badge.hidden = nExtra === 0; badge.textContent = String(nExtra); }
+
   const precioActive = filterState.precioMin != null || filterState.precioMax != null;
   const pillPrecio = document.getElementById("pill-precio");
   pillPrecio.classList.toggle("pill-active", precioActive);
@@ -1481,6 +1528,25 @@ function wireFilters() {
   document.getElementById("f-precio-max").addEventListener("input", (e) => { filterState.precioMax = e.target.value === "" ? null : Number(e.target.value); onFilterChange(); });
   document.getElementById("f-piso-min").addEventListener("input", (e) => { filterState.pisoMin = e.target.value === "" ? null : Number(e.target.value); onFilterChange(); });
   document.getElementById("f-piso-max").addEventListener("input", (e) => { filterState.pisoMax = e.target.value === "" ? null : Number(e.target.value); onFilterChange(); });
+
+  // Categorías rápidas: tocar una aplica el tipo; tocarla de nuevo lo quita
+  document.getElementById("bh-cats").addEventListener("click", (e) => {
+    const b = e.target.closest(".bh-cat");
+    if (!b) return;
+    filterState.tipo = filterState.tipo === b.dataset.tipo ? "" : b.dataset.tipo;
+    document.getElementById("f-tipo").value = filterState.tipo;
+    onFilterChange();
+  });
+  // Botón "Buscar inmuebles": los filtros ya aplican al instante; esto lleva a los resultados
+  const irAResultados = () => { closeAllPopovers(); document.getElementById("gallery").scrollIntoView({ behavior: "smooth", block: "start" }); };
+  document.getElementById("bh-ir").addEventListener("click", irAResultados);
+  document.getElementById("f-search").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); irAResultados(); } });
+  document.getElementById("bh-mas-btn").addEventListener("click", (e) => {
+    const fila = document.getElementById("pills-row");
+    fila.hidden = !fila.hidden;
+    e.currentTarget.setAttribute("aria-expanded", fila.hidden ? "false" : "true");
+    closeAllPopovers();
+  });
 
   document.getElementById("pill-precio").addEventListener("click", () => togglePopover("pill-precio", "popover-precio"));
   document.getElementById("pill-piso").addEventListener("click", () => togglePopover("pill-piso", "popover-piso"));
