@@ -37,8 +37,9 @@
     <div class="bh-card" id="filters">
       <label class="bh-campo bh-busca">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="text" id="f-search" placeholder="Buscar por barrio o zona…" aria-label="Buscar por tipo, barrio o parqueadero">
+        <input type="text" id="f-search" placeholder="Buscar barrio o zona…" aria-label="Buscar por tipo, barrio o parqueadero">
       </label>
+      <button type="button" class="bh-filtros-btn" id="bh-filtros-btn" aria-haspopup="dialog" aria-controls="fs-capa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="9" cy="7" r="2" fill="var(--card)"/><circle cx="15" cy="12" r="2" fill="var(--card)"/><circle cx="8" cy="17" r="2" fill="var(--card)"/></svg><span>Filtros</span><span class="fs-n" hidden></span></button>
       <label class="bh-campo"><span class="bh-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></span>
         <span class="bh-txt"><b>Tipo de inmueble</b><select id="f-tipo" class="bh-select" aria-label="Tipo de inmueble"><option value="">Todos</option></select></span></label>
       <label class="bh-campo" hidden><span class="bh-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg></span>
@@ -131,6 +132,20 @@
   <div class="detail-panel">
     <button type="button" class="detail-close" id="detail-close" aria-label="Cerrar ficha">✕</button>
     <div id="detail-content"></div>
+  </div>
+</div>
+
+<!-- Filtros en móvil: hoja inferior -->
+<button type="button" class="fs-flotante" id="fs-flotante" aria-haspopup="dialog" aria-controls="fs-capa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="9" cy="7" r="2" fill="var(--card)"/><circle cx="15" cy="12" r="2" fill="var(--card)"/><circle cx="8" cy="17" r="2" fill="var(--card)"/></svg><span>Filtros</span><span class="fs-n" hidden></span></button>
+<div class="fs-capa" id="fs-capa" hidden>
+  <div class="fs-sheet" role="dialog" aria-modal="true" aria-labelledby="fs-titulo">
+    <div class="fs-head">
+      <button type="button" class="fs-cerrar" id="fs-cerrar" aria-label="Cerrar filtros"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+      <h2 id="fs-titulo">Filtros</h2>
+      <button type="button" class="fs-borrar" id="fs-borrar">Borrar</button>
+    </div>
+    <div class="fs-body" id="fs-body"></div>
+    <div class="fs-pie"><button type="button" class="fs-ver" id="fs-ver">Ver resultados</button></div>
   </div>
 </div>
 

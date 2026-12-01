@@ -1358,7 +1358,7 @@ function renderGallery() {
 
   gallery.innerHTML = filtered.map(cardHtml).join("");
   empty.hidden = filtered.length > 0;
-  document.getElementById("filters-count").textContent = `${filtered.length} inmuebles`;
+  document.getElementById("filters-count").textContent = `${filtered.length} ${filtered.length === 1 ? "inmueble" : "inmuebles"}`;
 }
 
 // Delegación de eventos: un solo listener cubre todas las tarjetas, aunque
@@ -1465,6 +1465,7 @@ function updatePillStates() {
     + (filterState.precioMin != null || filterState.precioMax != null ? 1 : 0)
     + (filterState.pisoMin != null || filterState.pisoMax != null ? 1 : 0)
     + (filterState.sort && filterState.sort !== "random" ? 1 : 0);
+  fsActualizarInsignias();
   const badge = document.getElementById("bh-mas-n");
   if (badge) { badge.hidden = nExtra === 0; badge.textContent = String(nExtra); }
 
@@ -1514,6 +1515,189 @@ function onFilterChange() {
   renderGallery();
 }
 
+// ── Filtros en móvil: hoja inferior con secciones desplegables ────────────
+// No duplica la lógica: cada opción de la hoja mueve el control original
+// (select o input) y le dispara su evento, así el estado, la URL y la galería
+// se actualizan por el mismo camino que en escritorio.
+const FS_SECCIONES = [
+  { id: "sort",     titulo: "Ordenar por",       tipo: "radio", ctl: "f-sort", etiquetas: { random: "Aleatorio", precio_asc: "Precio: de menor a mayor", precio_desc: "Precio: de mayor a menor" } },
+  { id: "tipo",     titulo: "Tipo de inmueble",  tipo: "radio", ctl: "f-tipo" },
+  { id: "servicio", titulo: "Finalidad",         tipo: "radio", ctl: "f-servicio" },
+  { id: "ciudad",   titulo: "Zona / Ciudad",     tipo: "radio", ctl: "f-ciudad" },
+  { id: "precio",   titulo: "Precio",            tipo: "rango", min: "f-precio-min", max: "f-precio-max", unidad: "millones", vacio: "Cualquier precio" },
+  { id: "hab",      titulo: "Habitaciones",      tipo: "radio", ctl: "f-hab" },
+  { id: "parq",     titulo: "Parqueadero",       tipo: "radio", ctl: "f-parqueadero" },
+  { id: "credito",  titulo: "Aplica crédito",    tipo: "radio", ctl: "f-credito" },
+  { id: "piso",     titulo: "Piso",              tipo: "rango", min: "f-piso-min", max: "f-piso-max", unidad: "", vacio: "Cualquier piso" },
+];
+let fsSeccionAbierta = "sort";
+let fsOpener = null;
+
+function fsMovil() { return window.matchMedia("(max-width: 899px)").matches; }
+
+/** Filtros activos (sin contar la búsqueda de texto). */
+function fsContarActivos() {
+  return ["tipo", "ciudad", "servicio", "credito", "parqueadero"].filter((k) => filterState[k]).length
+    + (filterState.habMin != null ? 1 : 0)
+    + (filterState.precioMin != null || filterState.precioMax != null ? 1 : 0)
+    + (filterState.pisoMin != null || filterState.pisoMax != null ? 1 : 0)
+    + (filterState.sort && filterState.sort !== "random" ? 1 : 0);
+}
+function fsActualizarInsignias() {
+  const n = fsContarActivos();
+  document.querySelectorAll(".fs-n").forEach((b) => { b.hidden = n === 0; b.textContent = String(n); });
+}
+
+function fsOpciones(sec) {
+  const sel = document.getElementById(sec.ctl);
+  return [...sel.options].map((o, i) => {
+    let t = o.textContent.trim();
+    if (sec.etiquetas && sec.etiquetas[o.value] != null) t = sec.etiquetas[o.value];
+    else if (i === 0 && o.value === "") t = "Todos"; // la primera opción vacía es "sin filtro"
+    return { v: o.value, t };
+  });
+}
+function fsVisible(sec) {
+  if (sec.tipo === "rango") return true;
+  const sel = document.getElementById(sec.ctl);
+  const campo = sel.closest(".bh-campo");
+  if (campo && campo.hidden) return false;          // ciudad: solo si hay 2 o más
+  return sel.options.length > 1;
+}
+function fsResumen(sec) {
+  if (sec.tipo === "radio") {
+    const sel = document.getElementById(sec.ctl);
+    const op = fsOpciones(sec).find((o) => o.v === sel.value);
+    return op ? op.t : "Todos";
+  }
+  const a = document.getElementById(sec.min).value, b = document.getElementById(sec.max).value;
+  const u = sec.unidad ? " " + sec.unidad : "";
+  if (a && b) return `${a} – ${b}${u}`;
+  if (a) return `Desde ${a}${u}`;
+  if (b) return `Hasta ${b}${u}`;
+  return sec.vacio;
+}
+
+const FS_CHEVRON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
+
+function fsRenderizar() {
+  const cont = document.getElementById("fs-body");
+  cont.innerHTML = FS_SECCIONES.filter(fsVisible).map((sec) => {
+    const abierta = sec.id === fsSeccionAbierta;
+    let cuerpo;
+    if (sec.tipo === "radio") {
+      const sel = document.getElementById(sec.ctl);
+      cuerpo = fsOpciones(sec).map((o) =>
+        `<label class="fs-op"><span>${escapeHtml(o.t)}</span><input type="radio" name="fs-${sec.id}" value="${escapeAttr(o.v)}" data-sec="${sec.id}"${o.v === sel.value ? " checked" : ""}><i></i></label>`
+      ).join("");
+    } else {
+      const a = document.getElementById(sec.min).value, b = document.getElementById(sec.max).value;
+      cuerpo = (sec.unidad ? `<p class="fs-nota">En ${sec.unidad} de pesos</p>` : "") +
+        `<div class="fs-rango"><input type="number" inputmode="numeric" min="0" placeholder="Desde" aria-label="${sec.titulo} desde" data-sec="${sec.id}" data-ctl="${sec.min}" value="${escapeAttr(a)}"><span>–</span><input type="number" inputmode="numeric" min="0" placeholder="Hasta" aria-label="${sec.titulo} hasta" data-sec="${sec.id}" data-ctl="${sec.max}" value="${escapeAttr(b)}"></div>`;
+    }
+    return `<section class="fs-sec${abierta ? " abierta" : ""}" data-sec="${sec.id}">
+      <button type="button" class="fs-sec-btn" aria-expanded="${abierta}"><span class="fs-sec-t"><b>${sec.titulo}</b><small>${escapeHtml(fsResumen(sec))}</small></span>${FS_CHEVRON}</button>
+      <div class="fs-sec-cuerpo"${abierta ? "" : " hidden"}>${cuerpo}</div>
+    </section>`;
+  }).join("");
+  fsActualizarPie();
+}
+
+/** Actualiza subtítulos y botón de abajo sin volver a dibujar (no pierde el scroll ni el foco). */
+function fsRefrescar() {
+  FS_SECCIONES.forEach((sec) => {
+    const el = document.querySelector(`#fs-body .fs-sec[data-sec="${sec.id}"] small`);
+    if (el) el.textContent = fsResumen(sec);
+  });
+  fsActualizarPie();
+}
+function fsActualizarPie() {
+  const n = parseInt(document.getElementById("filters-count").textContent, 10);
+  const b = document.getElementById("fs-ver");
+  b.textContent = isNaN(n) ? "Ver resultados" : n === 0 ? "Sin resultados" : n === 1 ? "Ver 1 inmueble" : `Ver ${n} inmuebles`;
+}
+
+function fsAbrir(opener) {
+  fsOpener = opener || null;
+  fsRenderizar();
+  const capa = document.getElementById("fs-capa");
+  capa.hidden = false;
+  document.body.classList.add("fs-bloqueado");
+  requestAnimationFrame(() => capa.classList.add("abierta"));
+  document.getElementById("fs-cerrar").focus();
+}
+function fsCerrar() {
+  const capa = document.getElementById("fs-capa");
+  if (capa.hidden) return;
+  capa.classList.remove("abierta");
+  document.body.classList.remove("fs-bloqueado");
+  setTimeout(() => { capa.hidden = true; }, 260);
+  if (fsOpener) fsOpener.focus();
+}
+
+function fsIniciar() {
+  const capa = document.getElementById("fs-capa");
+  if (!capa) return;
+  ["bh-filtros-btn", "fs-flotante"].forEach((id) => {
+    document.getElementById(id).addEventListener("click", (e) => fsAbrir(e.currentTarget));
+  });
+  document.getElementById("fs-cerrar").addEventListener("click", fsCerrar);
+  document.getElementById("fs-ver").addEventListener("click", fsCerrar);
+  capa.addEventListener("click", (e) => { if (e.target === capa) fsCerrar(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !capa.hidden) fsCerrar(); });
+  window.matchMedia("(min-width: 900px)").addEventListener("change", (e) => { if (e.matches) { capa.hidden = true; capa.classList.remove("abierta"); document.body.classList.remove("fs-bloqueado"); } });
+
+  document.getElementById("fs-borrar").addEventListener("click", () => {
+    document.getElementById("btn-reset").click();   // el mismo reinicio de escritorio
+    fsRenderizar();
+  });
+
+  const cuerpo = document.getElementById("fs-body");
+  cuerpo.addEventListener("click", (e) => {
+    const btn = e.target.closest(".fs-sec-btn");
+    if (!btn) return;
+    const sec = btn.closest(".fs-sec");
+    const abrir = !sec.classList.contains("abierta");
+    cuerpo.querySelectorAll(".fs-sec").forEach((x) => {
+      const on = abrir && x === sec;
+      x.classList.toggle("abierta", on);
+      x.querySelector(".fs-sec-btn").setAttribute("aria-expanded", String(on));
+      x.querySelector(".fs-sec-cuerpo").hidden = !on;
+    });
+    fsSeccionAbierta = abrir ? sec.dataset.sec : "";
+    if (abrir) sec.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  });
+  cuerpo.addEventListener("change", (e) => {
+    const r = e.target.closest('input[type="radio"]');
+    if (!r) return;
+    const sec = FS_SECCIONES.find((x) => x.id === r.dataset.sec);
+    const sel = document.getElementById(sec.ctl);
+    sel.value = r.value;
+    sel.dispatchEvent(new Event("change", { bubbles: true }));
+    fsRefrescar();
+  });
+  cuerpo.addEventListener("input", (e) => {
+    const inp = e.target.closest('input[type="number"]');
+    if (!inp) return;
+    const ctl = document.getElementById(inp.dataset.ctl);
+    ctl.value = inp.value;
+    ctl.dispatchEvent(new Event("input", { bubbles: true }));
+    fsRefrescar();
+  });
+
+  // El botón flotante aparece cuando el de la barra sale de pantalla
+  const flot = document.getElementById("fs-flotante");
+  const base = document.getElementById("bh-filtros-btn");
+  // ...y se esconde otra vez al llegar al pie de página, para no taparlo
+  if ("IntersectionObserver" in window) {
+    let baseVista = true, pieVisto = false;
+    const actualizar = () => flot.classList.toggle("visible", !baseVista && !pieVisto);
+    new IntersectionObserver((es) => { baseVista = es[0].isIntersecting; actualizar(); }).observe(base);
+    const pie = document.querySelector(".sitefoot");
+    if (pie) new IntersectionObserver((es) => { pieVisto = es[0].isIntersecting; actualizar(); }).observe(pie);
+  }
+}
+
 function wireFilters() {
   document.getElementById("f-search").addEventListener("input", (e) => { filterState.search = e.target.value; onFilterChange(); });
   document.getElementById("f-tipo").addEventListener("change", (e) => { filterState.tipo = e.target.value; onFilterChange(); });
@@ -1547,6 +1731,8 @@ function wireFilters() {
     e.currentTarget.setAttribute("aria-expanded", fila.hidden ? "false" : "true");
     closeAllPopovers();
   });
+
+  fsIniciar();
 
   document.getElementById("pill-precio").addEventListener("click", () => togglePopover("pill-precio", "popover-precio"));
   document.getElementById("pill-piso").addEventListener("click", () => togglePopover("pill-piso", "popover-piso"));
