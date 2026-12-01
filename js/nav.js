@@ -17,6 +17,7 @@ const SITE_LINKS = [
   { href: SITE_BASE + "inicio/", label: "Inicio" },
   { href: SITE_BASE, label: "Inmuebles" },
   { href: SITE_BASE + "credito/", label: "Crédito" },
+  { href: SITE_BASE + "gastos/", label: "Gastos notariales" },
   { href: SITE_BASE + "solicitudes/", label: "Solicitudes" },
   { href: SITE_BASE + "consulta/", label: "Busco algo específico" },
 ];

@@ -1,0 +1,24 @@
+/* Calculadora de gastos notariales (usa credito.css para el diseño base) */
+.gx-opc { font-weight: 400; color: var(--muted); }
+.gx-check { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; margin: 0 0 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); cursor: pointer; }
+.gx-check:hover { border-color: var(--brass); }
+.gx-check input { flex: 0 0 auto; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--brass); cursor: pointer; }
+.gx-check span { display: flex; flex-direction: column; gap: 2px; }
+.gx-check b { font-size: 15px; font-weight: 600; color: var(--ink); }
+.gx-check small { font-size: 13px; color: var(--muted); line-height: 1.35; }
+.gx-check:has(input:checked) { border-color: var(--brass); background: var(--tint); }
+.gx-check:has(input:focus-visible) { outline: 2px solid var(--brass); outline-offset: 2px; }
+#g-credito-wrap { margin-top: 4px; }
+#g-credito-wrap[hidden] { display: none; }
+.gx-pct { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); }
+.gx-lista { list-style: none; margin: 18px 0 0; padding: 0; }
+.gx-grupo { margin: 16px 0 4px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--brass-text); }
+.gx-linea { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line-soft); }
+.gx-concepto { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.gx-concepto b { font-size: 15px; font-weight: 600; color: var(--ink); }
+.gx-concepto small { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+.gx-valor { flex: 0 0 auto; font-family: var(--font-display); font-size: 16px; color: var(--ink); white-space: nowrap; }
+.gx-vendedor { margin: 16px 0; font-size: 14px; color: var(--muted); }
+.gx-vendedor summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+.gx-vendedor p { margin: 8px 0 0; line-height: 1.5; }
+#g-resultado[hidden], #g-vacio[hidden] { display: none; }
