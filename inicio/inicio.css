@@ -151,3 +151,34 @@
 .buscador-ir, .btn-primario, .sitebar-cta, .lead-submit, .nodisp-btn.primario { background: var(--brass); border-color: var(--brass); color: #16110a; }
 .buscador-ir:hover, .btn-primario:hover, .sitebar-cta:hover, .lead-submit:hover, .nodisp-btn.primario:hover { background: var(--brass-light); color: #16110a; }
 .buscador-modo input:checked + span { background: var(--brass); color: #16110a; }
+
+/* ── Sobre mí ── */
+.sobre-mi[hidden] { display: none; }
+.sobre-mi-card { display: grid; background: var(--card); border: 1px solid var(--line); border-radius: 26px; overflow: hidden; }
+.sobre-mi-foto { margin: 0; background: linear-gradient(160deg, var(--night) 0%, var(--forest) 100%); display: flex; align-items: flex-end; justify-content: center; padding: 28px 24px 0; }
+.sobre-mi-foto img { width: 100%; max-width: 380px; height: auto; display: block; }
+.sobre-mi-texto { padding: 28px 24px 32px; }
+.sobre-mi-eyebrow { margin: 0 0 10px; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brass-text); }
+.sobre-mi-texto h2 { margin: 0 0 16px; font-size: clamp(26px, 3.6vw, 38px); line-height: 1.1; color: var(--forest-dark); }
+.sobre-mi-texto p { margin: 0 0 14px; font-size: 16px; line-height: 1.6; color: var(--ink); max-width: 62ch; }
+.sobre-mi-texto strong { color: var(--forest-dark); }
+.sobre-mi-pilares { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 14px; }
+.sobre-mi-pilares li { display: flex; flex-direction: column; gap: 2px; padding-left: 16px; border-left: 3px solid var(--brass); }
+.sobre-mi-pilares b { font-size: 15px; color: var(--ink); }
+.sobre-mi-pilares span { font-size: 14px; color: var(--muted); line-height: 1.5; }
+.sobre-mi-botones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.btn-claro-borde { background: transparent; color: var(--forest-dark); border: 1px solid var(--line); }
+.btn-claro-borde:hover { border-color: var(--brass); }
+@media (min-width: 900px) {
+  .sobre-mi-card { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); }
+  .sobre-mi-foto { padding: 24px 12px 0; }
+  .sobre-mi-foto img { max-width: none; width: 112%; margin-left: -6%; }
+  .sobre-mi-texto { padding: 48px 48px 48px 44px; }
+}
+.cifras-inner { justify-content: center; }
+@media (min-width: 900px) { .cifras-inner:has(.cifra:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 320px)); } }
+
+.pagina-inicio .sitebar-grupo-btn { color: #cfc8b4; }
+.pagina-inicio .sitebar-grupo-btn:hover, .pagina-inicio .sitebar-grupo.abierto .sitebar-grupo-btn, .pagina-inicio .sitebar-grupo.active .sitebar-grupo-btn { background: #1b251e; color: #f7f1df; }
+.pagina-inicio .sitebar-sub { background: #131b15; border-color: #2a372d; }
+@media (max-width: 1079px) { .pagina-inicio .sitebar.abierto .sitebar-sub { background: transparent; border: 0; box-shadow: none; } }

@@ -40,13 +40,15 @@ const CONFIG = {
   MARCA_FRASE: "Tu inversión, nuestra prioridad",
   LOGO_URL: "img/logo-icono.png",          // icono de la marca (encabezado)
   LOGO_FOOTER_URL: "img/logo-blanco.png",  // logo completo en blanco (pie de página, fondo oscuro)
-  FOTO_AGENTE_URL: "",   // ej. "img/alejandro.jpg"
+  FOTO_AGENTE_URL: "",   // foto grande en la portada (hoy la portada usa el banner)
+  FOTO_SOBRE_MI_URL: "img/alejandro.webp",   // foto de la sección "Sobre mí" en la portada (vacío = se oculta)
 
   // Datos del asesor para portada y ficha (déjalos vacíos para ocultarlos).
-  AGENTE_CARGO: "",
-  AGENTE_ANIOS: 0,
+  AGENTE_CARGO: "Profesional inmobiliario y financiero",
+  AGENTE_ANIOS: 12,
   AGENTE_COLEGAS: 0,
   AGENTE_TRANSACCIONES: 0,
+  AGENTE_FAMILIAS: 250,   // "+250 familias acompañadas"
   AGENTE_ANIO_REFERENCIA: 2026,
   // Zonas de la portada ("Explora por zona"): se buscan en el catálogo.
   ZONAS_DESTACADAS: ["Ciudad Melendez", "Ciudad Pacifica", "El Ingenio"],

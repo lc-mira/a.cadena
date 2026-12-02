@@ -240,3 +240,36 @@ a { color: inherit; }
 .sitefoot-mira a b { color: var(--brass-light); font-weight: 600; }
 .sitefoot-mira a:hover { opacity: 1; color: #e9e3d0; }
 @media (max-width: 599px) { .sitefoot-mira { text-align: left; padding-right: 72px; } .mira-lema { display: none; } }
+
+/* ── Menú principal: una sola línea + submenú "Calculadora" ── */
+.sitebar-links a, .sitebar-grupo-btn { white-space: nowrap; }
+.sitebar-grupo { position: relative; }
+.sitebar-grupo-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border: 0; border-radius: 999px; background: transparent; font: inherit; font-size: 14px; font-weight: 500; color: var(--muted); cursor: pointer; }
+.sitebar-grupo-btn svg { transition: transform .15s; }
+.sitebar-grupo-btn:hover, .sitebar-grupo.abierto .sitebar-grupo-btn { color: var(--forest-dark); background: var(--tint); }
+.sitebar-grupo.active .sitebar-grupo-btn { color: var(--forest-dark); background: var(--tint); font-weight: 600; }
+.sitebar-grupo.abierto .sitebar-grupo-btn svg { transform: rotate(180deg); }
+.sitebar-grupo-btn:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.sitebar-sub { display: none; }
+@media (min-width: 1080px) {
+  .sitebar-links { gap: 2px; }
+  .sitebar-links a, .sitebar-grupo-btn { padding: 8px 12px; }
+  .sitebar-sub { position: absolute; top: calc(100% + 8px); left: 0; min-width: 210px; padding: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 14px 34px rgba(20, 38, 46, 0.16); z-index: 40; flex-direction: column; }
+  .sitebar-sub::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px; }
+  .sitebar-grupo.abierto .sitebar-sub, .sitebar-grupo:hover .sitebar-sub, .sitebar-grupo:focus-within .sitebar-sub { display: flex; }
+  .sitebar-sub a { padding: 10px 14px; border-radius: 10px; }
+}
+@media (max-width: 1079px) {
+  .sitebar.abierto .sitebar-grupo { display: flex; flex-direction: column; }
+  .sitebar.abierto .sitebar-grupo-btn { width: 100%; justify-content: space-between; padding: 12px 14px; font-size: 15px; border-radius: 999px; }
+  .sitebar.abierto .sitebar-grupo.abierto .sitebar-sub { display: flex; flex-direction: column; padding: 2px 0 6px 14px; }
+  .sitebar.abierto .sitebar-sub a { padding: 11px 14px; }
+}
+/* Entre 900 y 1079 px no cabe todo en una línea: se usa el menú ☰ */
+@media (min-width: 900px) and (max-width: 1079px) {
+  .sitebar-inner { padding: 12px 20px; }
+  .sitebar-links { display: none; }
+  .sitebar.abierto .sitebar-links { display: flex; }
+  .sitebar-cta { display: none; }
+  .sitebar-toggle { display: inline-flex; }
+}

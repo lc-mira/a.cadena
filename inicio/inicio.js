@@ -40,8 +40,16 @@ function aplicarConfig() {
     document.querySelector(".hero").classList.add("con-foto");
   }
 
+  if (CONFIG.FOTO_SOBRE_MI_URL) {
+    $("sobre-mi-img").src = rutaSitio(CONFIG.FOTO_SOBRE_MI_URL);
+    if (CONFIG.AGENTE_ANIOS) document.querySelectorAll("[data-anios]").forEach((el) => { el.textContent = CONFIG.AGENTE_ANIOS; });
+    if (CONFIG.AGENTE_FAMILIAS) document.querySelectorAll("[data-familias]").forEach((el) => { el.textContent = "+" + CONFIG.AGENTE_FAMILIAS; });
+    $("sobre-mi").hidden = false;
+  }
+
   const cifras = [];
   if (CONFIG.AGENTE_ANIOS) cifras.push([String(CONFIG.AGENTE_ANIOS), "años de experiencia"]);
+  if (CONFIG.AGENTE_FAMILIAS) cifras.push(["+" + CONFIG.AGENTE_FAMILIAS, "familias acompañadas"]);
   if (CONFIG.AGENTE_TRANSACCIONES) cifras.push(["+" + CONFIG.AGENTE_TRANSACCIONES, "transacciones acompañadas" + (CONFIG.AGENTE_ANIO_REFERENCIA ? " en " + CONFIG.AGENTE_ANIO_REFERENCIA : "")]);
   if (CONFIG.AGENTE_COLEGAS) cifras.push(["+" + CONFIG.AGENTE_COLEGAS, "colegas e inmobiliarias en mi red de respaldo"]);
   if (cifras.length) {
