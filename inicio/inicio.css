@@ -182,3 +182,15 @@
 .pagina-inicio .sitebar-grupo-btn:hover, .pagina-inicio .sitebar-grupo.abierto .sitebar-grupo-btn, .pagina-inicio .sitebar-grupo.active .sitebar-grupo-btn { background: #1b251e; color: #f7f1df; }
 .pagina-inicio .sitebar-sub { background: #131b15; border-color: #2a372d; }
 @media (max-width: 1079px) { .pagina-inicio .sitebar.abierto .sitebar-sub { background: transparent; border: 0; box-shadow: none; } }
+
+/* Sobre mí: foto recortada integrada al fondo de la página (sin panel) */
+.sobre-mi-card { background: transparent; border: 0; border-radius: 0; overflow: visible; }
+.sobre-mi-foto { background: radial-gradient(ellipse 70% 55% at 50% 62%, rgba(185, 130, 47, 0.18), transparent 70%); padding: 0; }
+.sobre-mi-foto img { max-width: 420px; -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%); mask-image: linear-gradient(to bottom, #000 82%, transparent 100%); }
+.sobre-mi-texto { padding: 8px 4px 8px; }
+@media (min-width: 900px) {
+  .sobre-mi-card { align-items: center; gap: 24px; }
+  .sobre-mi-foto { padding: 0; }
+  .sobre-mi-foto img { width: 100%; max-width: 420px; margin-left: 0; }
+  .sobre-mi-texto { padding: 24px 0 24px 16px; }
+}
