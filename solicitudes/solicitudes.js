@@ -72,7 +72,7 @@ function rowsToSolicitudes(values) {
       tipo: (row[col.tipo] || "Inmueble").trim(),
       barrios: (row[col.barrios] || "").trim(),
       zona: (row[col.zona] || "").trim(),
-      presupuesto: parseFloat(row[col.presupuesto]) || 0,
+      presupuesto: presupuestoEnMillones(row[col.presupuesto]),
       formaPago: (row[col.formaPago] || "").trim(),
       entidad: (row[col.entidad] || "").trim(),
       observaciones: (row[col.observaciones] || "").trim(),
@@ -97,7 +97,7 @@ function cardHtml(s, i) {
     <article class="solicitud-card">
       <span class="solicitud-tag">Compra</span>
       <h3 class="solicitud-titulo">${escapeHtml(s.tipo)}</h3>
-      ${s.presupuesto ? `<p class="solicitud-precio">Presupuesto: $${s.presupuesto}M</p>` : ""}
+      ${s.presupuesto ? `<p class="solicitud-precio">Presupuesto: ${formatoPesos(s.presupuesto)}</p>` : ""}
       ${detalleZona ? `<p class="solicitud-detalle"><strong>Zona:</strong> ${escapeHtml(detalleZona)}</p>` : ""}
       ${pago ? `<p class="solicitud-detalle"><strong>Pago:</strong> ${escapeHtml(pago)}</p>` : ""}
       ${s.observaciones ? `<p class="solicitud-obs">${escapeHtml(s.observaciones)}</p>` : ""}
@@ -126,15 +126,31 @@ function whatsappTextFor(s) {
   if (s.formaPago) lineas.push(`•⁠ ${s.formaPago}${s.entidad ? " " + s.entidad : ""} ${emojiFormaPago(s.formaPago)}`.trim());
   if (s.observaciones) lineas.push(`•⁠ ${s.observaciones}`);
   lineas.push("");
-  if (s.presupuesto) lineas.push(`Precio: $${s.presupuesto} millones.`);
+  if (s.presupuesto) lineas.push(`Precio: ${formatoPesos(s.presupuesto)}.`);
   lineas.push("");
   lineas.push("Ver más solicitudes");
   lineas.push(`👉 ${String(CONFIG.BASE_URL || "").replace(/\/?$/, "/")}solicitudes/`);
   return lineas.join("\n");
 }
 
+// El presupuesto internamente se maneja en millones. En la hoja puede venir en pesos completos
+// (350000000) o en millones (350); cualquier valor desde 1.000.000 se toma como pesos.
+function presupuestoEnMillones(raw) {
+  let t = String(raw == null ? "" : raw).replace(/[^\d.,]/g, "");
+  if (/^\d{1,3}([.,]\d{3})+$/.test(t)) t = t.replace(/[.,]/g, "");   // 350.000.000 o 350,000,000
+  else t = t.replace(",", ".");                                          // 280,5 -> 280.5
+  let v = parseFloat(t) || 0;
+  if (v >= 1e6) v = v / 1e6;
+  return v;
+}
+
+// 350 (millones) -> "$350.000.000"
+function formatoPesos(millones) {
+  return "$" + Math.round(millones * 1e6).toLocaleString("es-CO");
+}
+
 function mensajeTengoInmueble(s) {
-  return `Hola, tengo un inmueble que podría servir para esta solicitud: ${s.tipo} en ${s.barrios || s.zona}, presupuesto ~$${s.presupuesto}M.`;
+  return `Hola, tengo un inmueble que podría servir para esta solicitud: ${s.tipo} en ${s.barrios || s.zona}, presupuesto ~${formatoPesos(s.presupuesto)}.`;
 }
 
 let solicitudesData = [];
