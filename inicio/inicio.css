@@ -205,3 +205,6 @@
   .cifra strong { min-width: 0; font-size: 40px; }
   .cifra span { max-width: 16ch; text-align: center; }
 }
+
+/* Sobre mí: descripciones de los puntos destacados justificadas */
+.sobre-mi-pilares span { text-align: justify; text-justify: inter-word; -webkit-hyphens: auto; hyphens: auto; }
