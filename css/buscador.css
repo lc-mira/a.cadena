@@ -132,3 +132,15 @@
   .topbar-banner .topbar-title::after { content: ""; display: block; width: 300px; max-width: 60%; height: 3px; margin-top: 18px; background: linear-gradient(90deg, #b9822f, rgba(185, 130, 47, 0)); }
   .topbar-banner .topbar-subtitle { margin-top: 16px; max-width: 34ch; font-size: clamp(17px, 1.7vw, 22px); line-height: 1.4; color: #4a4a48; }
 }
+
+/* ── Móvil: encabezado compacto para que los filtros y las fotos suban ── */
+.sub-corto { display: none; }
+@media (max-width: 899px) {
+  .sub-largo { display: none; }
+  .sub-corto { display: inline; }
+  .topbar { padding: 14px 20px 12px; }
+  .topbar-eyebrow { margin-bottom: 4px; }
+  .topbar-title { font-size: 28px; }
+  .topbar-subtitle { margin-top: 4px; font-size: 14px; line-height: 1.35; }
+  .fbar { padding: 14px 20px 12px; }
+}
