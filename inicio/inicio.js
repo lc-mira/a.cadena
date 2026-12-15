@@ -190,3 +190,27 @@ setupWhatsappFloat();
 aplicarConfig();
 iniciarBuscador();
 cargarPortada();
+
+
+// ── Cómo trabajo: selector comprar / vender ──
+(function () {
+  const tabs = Array.from(document.querySelectorAll(".cm-tab"));
+  if (!tabs.length) return;
+  function elegir(tab) {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.classList.toggle("activo", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById("cm-" + t.dataset.cm).hidden = !on;
+    });
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => elegir(t));
+    t.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+      elegir(n); n.focus();
+    });
+  });
+})();
