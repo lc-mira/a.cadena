@@ -125,7 +125,7 @@
 /* ── Banner del catálogo (computador): título a la izquierda, foto de Cali que se difumina desde la derecha ── */
 @media (min-width: 900px) {
   .topbar-banner { position: relative; overflow: hidden; min-height: 280px; display: flex; align-items: center; padding: 0 32px; background: linear-gradient(90deg, #fcf6ec 0%, #f8efe1 100%); border-bottom: 1px solid var(--line); }
-  .topbar-banner::before { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 56%; background: url("../img/banner-cali.jpg") center right / cover no-repeat; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 42%); mask-image: linear-gradient(90deg, transparent 0%, #000 42%); }
+  .topbar-banner::before { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 68%; background: url("../img/banner-cali.jpg?v=2") center right / cover no-repeat; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 38%); mask-image: linear-gradient(90deg, transparent 0%, #000 38%); }
   .topbar-banner .topbar-inner { position: relative; z-index: 1; width: 100%; padding: 36px 0; }
   .topbar-banner .topbar-eyebrow { display: none; }
   .topbar-banner .topbar-title { font-size: clamp(40px, 4.4vw, 58px); }

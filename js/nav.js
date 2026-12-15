@@ -17,7 +17,7 @@ const SITE_LINKS = [
   { href: SITE_BASE + "inicio/", label: "Inicio" },
   { href: SITE_BASE, label: "Inmuebles" },
   { href: SITE_BASE + "credito/", label: "Crédito" },
-  { href: SITE_BASE + "gastos/", label: "Gastos notariales" },
+  { href: SITE_BASE + "gastos/", label: "Gastos Notariales" },
   { href: SITE_BASE + "solicitudes/", label: "Solicitudes" },
   { href: SITE_BASE + "consulta/", label: "Busco algo específico" },
 ];
@@ -27,8 +27,8 @@ const NAV_ITEMS = [
   SITE_LINKS[0],
   SITE_LINKS[1],
   { label: "Calculadora", sub: [
-    { href: SITE_BASE + "credito/", label: "Crédito hipotecario" },
-    { href: SITE_BASE + "gastos/", label: "Gastos notariales" },
+    { href: SITE_BASE + "credito/", label: "Crédito Hipotecario" },
+    { href: SITE_BASE + "gastos/", label: "Gastos Notariales" },
   ] },
   SITE_LINKS[4],
   SITE_LINKS[5],
