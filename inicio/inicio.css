@@ -194,3 +194,6 @@
   .sobre-mi-foto img { width: 100%; max-width: 420px; margin-left: 0; }
   .sobre-mi-texto { padding: 24px 0 24px 16px; }
 }
+
+/* Sobre mí: texto justificado */
+.sobre-mi-texto > p { text-align: justify; text-justify: inter-word; -webkit-hyphens: auto; hyphens: auto; }
