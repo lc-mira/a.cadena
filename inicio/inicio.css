@@ -197,3 +197,11 @@
 
 /* Sobre mí: texto justificado */
 .sobre-mi-texto > p { text-align: justify; text-justify: inter-word; -webkit-hyphens: auto; hyphens: auto; }
+
+/* Cifras: centradas en móvil */
+@media (max-width: 899px) {
+  .cifras-inner { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 18px 12px; justify-items: center; text-align: center; padding: 22px 16px; }
+  .cifra { flex-direction: column; align-items: center; gap: 6px; }
+  .cifra strong { min-width: 0; font-size: 40px; }
+  .cifra span { max-width: 16ch; text-align: center; }
+}
