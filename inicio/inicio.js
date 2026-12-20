@@ -101,7 +101,7 @@ async function cargarInmuebles() {
   const h = values[0].map(norm);
   const idx = (...ks) => h.findIndex((x) => ks.some((k) => x.includes(k)));
   const c = {
-    id: h.findIndex((x) => x === "id"), tipo: idx("tipo"), barrio: idx("barrio", "zona"),
+    id: h.findIndex((x) => x === "id"), tipo: idx("tipo"), barrio: idx("barrio", "zona"), ciudad: h.findIndex((x) => x === "ciudad"),
     precio: h.findIndex((x) => x.includes("precio") && !x.includes("arriendo")), canon: idx("canon", "arriendo"),
     area: idx("area"), hab: idx("habitacion"), banos: idx("bano"), parq: idx("parqueadero"),
     estado: idx("estado"), servicio: idx("servicio"), credito: idx("credito"), fotos: idx("fotos", "foto"), imagen: idx("imagen"),
@@ -116,7 +116,7 @@ async function cargarInmuebles() {
       const arriendo = /arriendo/i.test(servicio) && !/venta/i.test(servicio);
       const precio = cop(r[c.precio]); const canon = cop(r[c.canon]);
       return {
-        id: cel(r, c.id), tipo: cel(r, c.tipo) || "Inmueble", barrio: cel(r, c.barrio) || "Cali",
+        id: cel(r, c.id), tipo: cel(r, c.tipo) || "Inmueble", barrio: cel(r, c.barrio) || "Cali", ciudad: cel(r, c.ciudad),
         arriendo, monto: arriendo && canon ? canon : (precio || canon), sufijo: arriendo && canon ? " / mes" : "",
         area: parseFloat(r[c.area]) || 0, hab: parseInt(r[c.hab], 10) || 0, banos: parseInt(r[c.banos], 10) || 0,
         parq: cel(r, c.parq), estado: cel(r, c.estado), credito: /^s[ií]$/i.test(cel(r, c.credito)), foto,
@@ -159,15 +159,15 @@ function pintarDestacados(lista) {
 }
 
 function pintarZonas(lista) {
-  const zonas = (CONFIG.ZONAS_DESTACADAS || []).map((z) => {
-    const n = lista.filter((l) => slug(l.barrio) === slug(z)).length;
-    return { nombre: z, n };
-  });
-  if (!zonas.length) return;
-  const otros = lista.length - zonas.reduce((a, z) => a + z.n, 0);
-  const items = zonas.concat(otros > 0 ? [{ nombre: "Otras zonas", n: otros, todas: true }] : []);
+  // "Explora por ciudad": cada tarjeta lleva al catálogo con el filtro de ciudad aplicado.
+  const key = (v) => String(v || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
+  const destacadas = CONFIG.CIUDADES_DESTACADAS || [];
+  if (!destacadas.length) return;
+  const ciudades = destacadas.map((nombre) => ({ nombre, n: lista.filter((l) => key(l.ciudad) === key(nombre)).length }));
+  const otros = lista.length - ciudades.reduce((a, z) => a + z.n, 0);
+  const items = ciudades.concat(otros > 0 ? [{ nombre: "Otras ciudades", n: otros, todas: true }] : []);
   $("zonas").innerHTML = items.map((z) => `
-    <a class="zona" href="${z.todas ? "../" : "../?q=" + encodeURIComponent(z.nombre)}">
+    <a class="zona" href="${z.todas ? "../" : "../?ciudad=" + encodeURIComponent(z.nombre)}">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
       <strong>${esc(z.nombre)}</strong>
       <span>${z.n} ${z.n === 1 ? "inmueble" : "inmuebles"}</span>

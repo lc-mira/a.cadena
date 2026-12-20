@@ -51,6 +51,7 @@ const CONFIG = {
   AGENTE_FAMILIAS: 250,   // "+250 familias acompañadas"
   AGENTE_ANIO_REFERENCIA: 2026,
   // Zonas de la portada ("Explora por zona"): se buscan en el catálogo.
+  CIUDADES_DESTACADAS: ["Cali", "Yumbo", "Jamundí"],   // tarjetas de "Explora por ciudad" en la portada (el resto va en "Otras ciudades")
   ZONAS_DESTACADAS: ["Ciudad Melendez", "Ciudad Pacifica", "El Ingenio"],
 
   // Colores (opcionales). Vacío = los colores originales del catálogo.

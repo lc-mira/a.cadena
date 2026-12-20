@@ -1344,8 +1344,15 @@ function applyFilters(listings) {
   });
 }
 
+// Número del ID del inmueble (P0123 -> 123). Mayor número = agregado más recientemente.
+function numeroDeId(l) {
+  const n = parseInt(String(l.id || "").replace(/\D/g, ""), 10);
+  return isNaN(n) ? -1 : n;
+}
+
 function sortListings(listings) {
   const list = [...listings];
+  if (filterState.sort === "reciente") return list.sort((a, b) => numeroDeId(b) - numeroDeId(a));
   if (filterState.sort === "precio_asc") return list.sort((a, b) => priceForCard(a).amount - priceForCard(b).amount);
   if (filterState.sort === "precio_desc") return list.sort((a, b) => priceForCard(b).amount - priceForCard(a).amount);
   return list.sort((a, b) => getRandomWeight(a) - getRandomWeight(b));
@@ -1463,8 +1470,7 @@ function updatePillStates() {
   const nExtra = ["credito", "parqueadero"].filter((k) => filterState[k]).length
     + (filterState.habMin != null ? 1 : 0)
     + (filterState.precioMin != null || filterState.precioMax != null ? 1 : 0)
-    + (filterState.pisoMin != null || filterState.pisoMax != null ? 1 : 0)
-    + (filterState.sort && filterState.sort !== "random" ? 1 : 0);
+    + (filterState.pisoMin != null || filterState.pisoMax != null ? 1 : 0);
   fsActualizarInsignias();
   const badge = document.getElementById("bh-mas-n");
   if (badge) { badge.hidden = nExtra === 0; badge.textContent = String(nExtra); }
@@ -1520,7 +1526,7 @@ function onFilterChange() {
 // (select o input) y le dispara su evento, así el estado, la URL y la galería
 // se actualizan por el mismo camino que en escritorio.
 const FS_SECCIONES = [
-  { id: "sort",     titulo: "Ordenar por",       tipo: "radio", ctl: "f-sort", etiquetas: { random: "Aleatorio", precio_asc: "Precio: de menor a mayor", precio_desc: "Precio: de mayor a menor" } },
+  { id: "sort",     titulo: "Ordenar por",       tipo: "radio", ctl: "f-sort", etiquetas: { random: "Aleatorio", reciente: "Más recientes", precio_asc: "Precio: de menor a mayor", precio_desc: "Precio: de mayor a menor" } },
   { id: "tipo",     titulo: "Tipo de inmueble",  tipo: "radio", ctl: "f-tipo" },
   { id: "servicio", titulo: "Finalidad",         tipo: "radio", ctl: "f-servicio" },
   { id: "ciudad",   titulo: "Zona / Ciudad",     tipo: "radio", ctl: "f-ciudad" },

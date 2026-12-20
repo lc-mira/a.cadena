@@ -144,3 +144,22 @@
   .topbar-subtitle { margin-top: 4px; font-size: 14px; line-height: 1.35; }
   .fbar { padding: 14px 20px 12px; }
 }
+
+/* ── Barra: "Ordenar por" en la primera fila y "Otros filtros" junto a Buscar (escritorio) ── */
+.bh-otros { display: none; }
+@media (min-width: 900px) {
+  .bh-otros { display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; margin-left: 8px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--brass-text); font-family: var(--font-body); font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .bh-otros:hover { border-color: var(--brass); background: var(--tint); }
+  .bh-otros:focus-visible { outline: 3px solid rgba(185, 130, 47, .4); outline-offset: 2px; }
+  .bh-otros-f { width: 18px; height: 18px; }
+  .bh-otros[aria-expanded="true"] { background: var(--tint); border-color: var(--brass); }
+  .bh-extra { margin: 12px 0 4px; }
+  .bh-cats { margin-top: 6px; }
+}
+@media (min-width: 900px) and (max-width: 1179px) { .bh-otros-t { display: none; } .bh-otros { padding: 14px 13px; } }
+@media (max-width: 899px) { .bh-card .bh-otros { display: none; } }
+@media (min-width: 900px) {
+  .bh-busca { flex: 0.8 1 190px; }
+  .bh-campo:not(.bh-busca) { flex: 1 1 170px; }
+}
+.bh-txt b { white-space: nowrap; }
